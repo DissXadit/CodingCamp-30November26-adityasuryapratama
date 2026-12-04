@@ -3,30 +3,50 @@
    =================================================== */
 
 /* ── Reset & base ── */
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
 :root {
-  --bg:          #0f1117;
-  --surface:     #1a1d27;
+  --bg: #0f1117;
+  --surface: #1a1d27;
   --surface-alt: #22263a;
-  --border:      #2e3250;
-  --accent:      #6c63ff;
-  --accent-dim:  #4b44cc;
-  --danger:      #e05c5c;
-  --success:     #3ecf8e;
-  --muted:       #6b7280;
-  --text:        #e2e8f0;
-  --text-dim:    #94a3b8;
-  --radius:      12px;
-  --shadow:      0 4px 24px rgba(0, 0, 0, .4);
-  --font:        'Segoe UI', system-ui, sans-serif;
+  --border: #2e3250;
+  --accent: #6c63ff;
+  --accent-dim: #4b44cc;
+  --danger: #e05c5c;
+  --success: #3ecf8e;
+  --muted: #6b7280;
+  --text: #e2e8f0;
+  --text-dim: #94a3b8;
+  --radius: 12px;
+  --shadow: 0 4px 24px rgba(0, 0, 0, .4);
+  --font: 'Segoe UI', system-ui, sans-serif;
 }
 
-html, body {
+body.light-mode {
+  --bg: #f8f9fa;
+  --surface: #ffffff;
+  --surface-alt: #f0f1f3;
+  --border: #d9dce3;
+  --accent: #6c63ff;
+  --accent-dim: #4b44cc;
+  --danger: #e05c5c;
+  --success: #3ecf8e;
+  --muted: #6b7280;
+  --text: #1a1d27;
+  --text-dim: #616161;
+  --radius: 12px;
+  --shadow: 0 4px 24px rgba(0, 0, 0, .1);
+  --font: 'Segoe UI', system-ui, sans-serif;
+}
+
+html,
+body {
   height: 100%;
 }
 
@@ -45,6 +65,32 @@ body {
 /* ── Greeting ── */
 .greeting-section {
   text-align: center;
+}
+
+.greeting-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+}
+
+.theme-toggle {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition: transform .2s, border-color .2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.theme-toggle:hover {
+  border-color: var(--accent);
+  transform: scale(1.1);
 }
 
 .datetime {
@@ -165,6 +211,39 @@ body {
 /* ── Timer ── */
 .timer-card {
   align-items: center;
+}
+
+.timer-settings {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+  width: 100%;
+}
+
+.timer-label {
+  font-size: .875rem;
+  color: var(--text-dim);
+  font-weight: 500;
+}
+
+.timer-input {
+  width: 60px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 6px 8px;
+  color: var(--text);
+  font-size: .875rem;
+  text-align: center;
+  font-family: var(--font);
+  outline: none;
+  transition: border-color .2s;
+}
+
+.timer-input:focus {
+  border-color: var(--accent);
 }
 
 .timer-display {

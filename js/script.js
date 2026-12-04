@@ -2,15 +2,18 @@
    Personal Dashboard — script.js
    =================================================== */
 
+const TODO_KEY = 'dashboard_todos';
+const LINKS_KEY = 'dashboard_links';
+const THEME_KEY = 'dashboard_theme';
+const TIMER_DURATION_KEY = 'dashboard_timer_duration';
+
+
 /* ─────────────────────────────────────────
    SHARED CONSTANTS
    ───────────────────────────────────────── */
 const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June',
   'July', 'August', 'September', 'October', 'November', 'December'];
-
-const TODO_KEY = 'dashboard_todos';
-const LINKS_KEY = 'dashboard_links';
 
 
 /* ─────────────────────────────────────────
@@ -38,6 +41,39 @@ function formatTime12h(date) {
   const ampm = h >= 12 ? 'PM' : 'AM';
   const h12 = h % 12 || 12;
   return `${pad(h12)}:${pad(m)}:${pad(s)} ${ampm}`;
+}
+
+
+/* ─────────────────────────────────────────
+   THEME & SETTINGS
+   ───────────────────────────────────────── */
+
+function getTheme() {
+  return localStorage.getItem(THEME_KEY) || 'dark';
+}
+
+function setTheme(theme) {
+  localStorage.setItem(THEME_KEY, theme);
+  if (theme === 'light') {
+    document.body.classList.add('light-mode');
+  } else {
+    document.body.classList.remove('light-mode');
+  }
+  updateThemeToggleButton();
+}
+
+function updateThemeToggleButton() {
+  const btn = document.getElementById('theme-toggle');
+  if (!btn) return;
+  btn.textContent = getTheme() === 'light' ? '☀️' : '🌙';
+}
+
+function getTimerDuration() {
+  return parseInt(localStorage.getItem(TIMER_DURATION_KEY)) || 25;
+}
+
+function setTimerDuration(minutes) {
+  localStorage.setItem(TIMER_DURATION_KEY, minutes);
 }
 
 
@@ -178,7 +214,19 @@ function removeLink(index, links) {
   if (typeof document === 'undefined') return;
   const datetimeEl = document.getElementById('datetime');
   const greetingEl = document.getElementById('greeting');
+  const themeToggleBtn = document.getElementById('theme-toggle');
   if (!datetimeEl || !greetingEl) return;
+
+  // Initialize theme
+  setTheme(getTheme());
+
+  // Theme toggle
+  if (themeToggleBtn) {
+    themeToggleBtn.addEventListener('click', () => {
+      const currentTheme = getTheme();
+      setTheme(currentTheme === 'light' ? 'dark' : 'light');
+    });
+  }
 
   function update() {
     const now = new Date();
@@ -196,17 +244,22 @@ function removeLink(index, links) {
    ───────────────────────────────────────── */
 (function initTimer() {
   if (typeof document === 'undefined') return;
-  const TOTAL_SECONDS = 25 * 60;
 
   const display = document.getElementById('timer-display');
   const startBtn = document.getElementById('timer-start');
   const stopBtn = document.getElementById('timer-stop');
   const resetBtn = document.getElementById('timer-reset');
+  const durationInput = document.getElementById('timer-duration');
   if (!display || !startBtn || !stopBtn || !resetBtn) return;
 
-  let remaining = TOTAL_SECONDS;
+  let totalSeconds = getTimerDuration() * 60;
+  let remaining = totalSeconds;
   let interval = null;
   let isRunning = false;
+
+  if (durationInput) {
+    durationInput.value = getTimerDuration();
+  }
 
   function render() {
     display.textContent = formatTime(remaining);
@@ -250,9 +303,24 @@ function removeLink(index, links) {
   resetBtn.addEventListener('click', () => {
     clearInterval(interval);
     isRunning = false;
-    remaining = TOTAL_SECONDS;
+    remaining = totalSeconds;
     render();
   });
+
+  // Duration change handler
+  if (durationInput) {
+    durationInput.addEventListener('change', () => {
+      const newDuration = Math.max(1, Math.min(60, parseInt(durationInput.value) || 25));
+      durationInput.value = newDuration;
+      setTimerDuration(newDuration);
+
+      if (!isRunning) {
+        totalSeconds = newDuration * 60;
+        remaining = totalSeconds;
+        render();
+      }
+    });
+  }
 
   render();
 })();

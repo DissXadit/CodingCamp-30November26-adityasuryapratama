@@ -10,10 +10,18 @@
 
 <body>
 
-    <!-- ───────────── GREETING ───────────── -->
+    <!-- ───────────── GREETING & THEME TOGGLE ───────────── -->
     <header class="greeting-section">
-        <p id="datetime" class="datetime"></p>
-        <h1 id="greeting" class="greeting"></h1>
+        <div class="greeting-header">
+            <div>
+                <p id="datetime" class="datetime"></p>
+                <h1 id="greeting" class="greeting"></h1>
+            </div>
+            <button id="theme-toggle" class="theme-toggle" title="Toggle dark/light mode"
+                aria-label="Toggle dark/light mode">
+                🌙
+            </button>
+        </div>
     </header>
 
     <main class="dashboard">
@@ -21,6 +29,10 @@
         <!-- ───────────── FOCUS TIMER ───────────── -->
         <section class="card timer-card">
             <h2 class="card-title">Focus Timer</h2>
+            <div class="timer-settings">
+                <label for="timer-duration" class="timer-label">Duration (min):</label>
+                <input id="timer-duration" type="number" class="timer-input" min="1" max="60" value="25" />
+            </div>
             <div id="timer-display" class="timer-display">25:00</div>
             <div class="timer-controls">
                 <button id="timer-start" class="btn btn-primary">Start</button>
