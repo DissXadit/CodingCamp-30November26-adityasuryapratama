@@ -1,0 +1,28 @@
+{
+  "name": "codingcamp-30november26-adityasuryapratama",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "vitest --run",
+    "test:watch": "vitest"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DissXadit/CodingCamp-30November26-adityasuryapratama.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/DissXadit/CodingCamp-30November26-adityasuryapratama/issues"
+  },
+  "homepage": "https://github.com/DissXadit/CodingCamp-30November26-adityasuryapratama#readme",
+  "devDependencies": {
+    "@vitest/coverage-v8": "^4.1.12",
+    "fast-check": "^4.11.0",
+    "jsdom": "^29.1.1",
+    "vitest": "^4.1.12"
+  }
+}

@@ -1,0 +1,566 @@
+{
+  "pbtResults": {
+    "5.3 Write property test for `getGreetingText` — Property 3": {
+      "status": "passed",
+      "lastRunTimestamp": 1796310173011
+    },
+    "6.3 Write property test for task persistence round-trip — Property 8": {
+      "status": "passed",
+      "lastRunTimestamp": 1796310176721
+    },
+    "6.2 Write property test for whitespace task rejection — Property 7": {
+      "status": "passed",
+      "lastRunTimestamp": 1796310177823
+    },
+    "6.1 Write property test for adding a valid task — Property 6": {
+      "status": "passed",
+      "lastRunTimestamp": 1796310178695
+    },
+    "5.1 Write property test for `formatTime` (timer) — Property 1": {
+      "status": "passed",
+      "lastRunTimestamp": 1796310332003
+    },
+    "7.2 Write property test for URL scheme normalisation — Property 15": {
+      "status": "passed",
+      "lastRunTimestamp": 1796310567990
+    },
+    "6.5 Write property test for task deletion — Property 10": {
+      "status": "passed",
+      "lastRunTimestamp": 1796310569200
+    },
+    "7.3 Write property test for link persistence round-trip — Property 16": {
+      "status": "passed",
+      "lastRunTimestamp": 1796310570676
+    },
+    "6.4 Write property test for toggle completion — Property 9": {
+      "status": "passed",
+      "lastRunTimestamp": 1796310572210
+    },
+    "7.1 Write property test for adding a valid link — Property 14": {
+      "status": "passed",
+      "lastRunTimestamp": 1796310572719
+    },
+    "7.4 Write property test for link removal — Property 17": {
+      "status": "passed",
+      "lastRunTimestamp": 1796310967672
+    },
+    "7.5 Write property test for invalid JSON recovery — Property 18": {
+      "status": "passed",
+      "lastRunTimestamp": 1796310987460
+    },
+    "5.4 Write property test for `formatDate` — Property 4": {
+      "status": "passed",
+      "lastRunTimestamp": 1796311097986
+    },
+    "5.2 Write property test for `tick` decrement — Property 2": {
+      "status": "passed",
+      "lastRunTimestamp": 1796311101856
+    },
+    "5.5 Write property test for `formatTime12h` — Property 5": {
+      "status": "passed",
+      "lastRunTimestamp": 1796311383068
+    },
+    "6.6 Write property test for valid edit commit — Property 11": {
+      "status": "passed",
+      "lastRunTimestamp": 1796311383820
+    },
+    "6.7 Write property test for whitespace edit preservation — Property 12": {
+      "status": "passed",
+      "lastRunTimestamp": 1796311427024
+    },
+    "6.8 Write property test for single edit mode — Property 13": {
+      "status": "failed",
+      "failingExample": "Counterexample: [[{\"text\":\"!\",\"done\":false},{\"text\":\"!\",\"done\":false}],0,0]\nShrunk 22 time(s)\nSeed: 1722303354, path: \"0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0\"\n\nWith tasks=[{text:\"!\",done:false},{text:\"!\",done:false}], rawI=0, rawJ=0:\n  - i=0, j=1 (distinct indices)\n  - Initiating edit on task 0 adds a .todo-edit-input inside its <li>\n  - Initiating edit on task 1 adds a second .todo-edit-input inside its <li>\n  - document.querySelectorAll('.todo-edit-input').length === 2, expected 1\n\nRoot cause: startEdit() in script.js only guards with\n  if (li.querySelector('.todo-edit-input')) return;\nwhich prevents double-editing the SAME li, but does NOT close any other\nopen edit before starting a new one on a different li.",
+      "lastRunTimestamp": 1796311570618
+    }
+  },
+  "executionHistory": {
+    "1. Verify and complete HTML structure in index.html": [
+      {
+        "executionId": "d785f28c-7698-49b2-8b9e-8d0cc179ed74",
+        "chatSessionId": "sess_51b8d2b7-7ac4-4074-8023-58b7c7f5bcc4",
+        "timestamp": 1796309055661
+      },
+      {
+        "executionId": "d785f28c-7698-49b2-8b9e-8d0cc179ed74",
+        "chatSessionId": "sess_51b8d2b7-7ac4-4074-8023-58b7c7f5bcc4",
+        "timestamp": 1796309060863
+      },
+      {
+        "executionId": "d785f28c-7698-49b2-8b9e-8d0cc179ed74",
+        "chatSessionId": "sess_51b8d2b7-7ac4-4074-8023-58b7c7f5bcc4",
+        "timestamp": 1796309113963
+      }
+    ],
+    "2. Verify and complete CSS styling in css/style.css": [
+      {
+        "executionId": "d785f28c-7698-49b2-8b9e-8d0cc179ed74",
+        "chatSessionId": "sess_51b8d2b7-7ac4-4074-8023-58b7c7f5bcc4",
+        "timestamp": 1796309056384
+      },
+      {
+        "executionId": "d785f28c-7698-49b2-8b9e-8d0cc179ed74",
+        "chatSessionId": "sess_51b8d2b7-7ac4-4074-8023-58b7c7f5bcc4",
+        "timestamp": 1796309063621
+      },
+      {
+        "executionId": "d785f28c-7698-49b2-8b9e-8d0cc179ed74",
+        "chatSessionId": "sess_51b8d2b7-7ac4-4074-8023-58b7c7f5bcc4",
+        "timestamp": 1796309117721
+      }
+    ],
+    "3. Set up the test infrastructure": [
+      {
+        "executionId": "d785f28c-7698-49b2-8b9e-8d0cc179ed74",
+        "chatSessionId": "sess_51b8d2b7-7ac4-4074-8023-58b7c7f5bcc4",
+        "timestamp": 1796309056517
+      },
+      {
+        "executionId": "d785f28c-7698-49b2-8b9e-8d0cc179ed74",
+        "chatSessionId": "sess_51b8d2b7-7ac4-4074-8023-58b7c7f5bcc4",
+        "timestamp": 1796309121740
+      },
+      {
+        "executionId": "d785f28c-7698-49b2-8b9e-8d0cc179ed74",
+        "chatSessionId": "sess_51b8d2b7-7ac4-4074-8023-58b7c7f5bcc4",
+        "timestamp": 1796309362045
+      }
+    ],
+    "4. Extract and export pure helper functions from js/script.js": [
+      {
+        "executionId": "d785f28c-7698-49b2-8b9e-8d0cc179ed74",
+        "chatSessionId": "sess_51b8d2b7-7ac4-4074-8023-58b7c7f5bcc4",
+        "timestamp": 1796309056612
+      },
+      {
+        "executionId": "d785f28c-7698-49b2-8b9e-8d0cc179ed74",
+        "chatSessionId": "sess_51b8d2b7-7ac4-4074-8023-58b7c7f5bcc4",
+        "timestamp": 1796309365798
+      },
+      {
+        "executionId": "d785f28c-7698-49b2-8b9e-8d0cc179ed74",
+        "chatSessionId": "sess_51b8d2b7-7ac4-4074-8023-58b7c7f5bcc4",
+        "timestamp": 1796309595808
+      }
+    ],
+    "5.1 Write property test for `formatTime` (timer) — Property 1": [
+      {
+        "executionId": "d785f28c-7698-49b2-8b9e-8d0cc179ed74",
+        "chatSessionId": "sess_51b8d2b7-7ac4-4074-8023-58b7c7f5bcc4",
+        "timestamp": 1796309056651
+      },
+      {
+        "executionId": "d785f28c-7698-49b2-8b9e-8d0cc179ed74",
+        "chatSessionId": "sess_51b8d2b7-7ac4-4074-8023-58b7c7f5bcc4",
+        "timestamp": 1796309599855
+      },
+      {
+        "executionId": "d785f28c-7698-49b2-8b9e-8d0cc179ed74",
+        "chatSessionId": "sess_51b8d2b7-7ac4-4074-8023-58b7c7f5bcc4",
+        "timestamp": 1796310342304
+      }
+    ],
+    "5.2 Write property test for `tick` decrement — Property 2": [
+      {
+        "executionId": "d785f28c-7698-49b2-8b9e-8d0cc179ed74",
+        "chatSessionId": "sess_51b8d2b7-7ac4-4074-8023-58b7c7f5bcc4",
+        "timestamp": 1796309056689
+      },
+      {
+        "executionId": "d785f28c-7698-49b2-8b9e-8d0cc179ed74",
+        "chatSessionId": "sess_51b8d2b7-7ac4-4074-8023-58b7c7f5bcc4",
+        "timestamp": 1796311005642
+      },
+      {
+        "executionId": "d785f28c-7698-49b2-8b9e-8d0cc179ed74",
+        "chatSessionId": "sess_51b8d2b7-7ac4-4074-8023-58b7c7f5bcc4",
+        "timestamp": 1796311437627
+      }
+    ],
+    "5.3 Write property test for `getGreetingText` — Property 3": [
+      {
+        "executionId": "d785f28c-7698-49b2-8b9e-8d0cc179ed74",
+        "chatSessionId": "sess_51b8d2b7-7ac4-4074-8023-58b7c7f5bcc4",
+        "timestamp": 1796309056732
+      },
+      {
+        "executionId": "d785f28c-7698-49b2-8b9e-8d0cc179ed74",
+        "chatSessionId": "sess_51b8d2b7-7ac4-4074-8023-58b7c7f5bcc4",
+        "timestamp": 1796309602863
+      },
+      {
+        "executionId": "d785f28c-7698-49b2-8b9e-8d0cc179ed74",
+        "chatSessionId": "sess_51b8d2b7-7ac4-4074-8023-58b7c7f5bcc4",
+        "timestamp": 1796310346091
+      }
+    ],
+    "5.4 Write property test for `formatDate` — Property 4": [
+      {
+        "executionId": "d785f28c-7698-49b2-8b9e-8d0cc179ed74",
+        "chatSessionId": "sess_51b8d2b7-7ac4-4074-8023-58b7c7f5bcc4",
+        "timestamp": 1796309056770
+      },
+      {
+        "executionId": "d785f28c-7698-49b2-8b9e-8d0cc179ed74",
+        "chatSessionId": "sess_51b8d2b7-7ac4-4074-8023-58b7c7f5bcc4",
+        "timestamp": 1796311009734
+      },
+      {
+        "executionId": "d785f28c-7698-49b2-8b9e-8d0cc179ed74",
+        "chatSessionId": "sess_51b8d2b7-7ac4-4074-8023-58b7c7f5bcc4",
+        "timestamp": 1796311441342
+      }
+    ],
+    "5.5 Write property test for `formatTime12h` — Property 5": [
+      {
+        "executionId": "d785f28c-7698-49b2-8b9e-8d0cc179ed74",
+        "chatSessionId": "sess_51b8d2b7-7ac4-4074-8023-58b7c7f5bcc4",
+        "timestamp": 1796309056816
+      },
+      {
+        "executionId": "d785f28c-7698-49b2-8b9e-8d0cc179ed74",
+        "chatSessionId": "sess_51b8d2b7-7ac4-4074-8023-58b7c7f5bcc4",
+        "timestamp": 1796311013870
+      },
+      {
+        "executionId": "d785f28c-7698-49b2-8b9e-8d0cc179ed74",
+        "chatSessionId": "sess_51b8d2b7-7ac4-4074-8023-58b7c7f5bcc4",
+        "timestamp": 1796311444714
+      }
+    ],
+    "6.1 Write property test for adding a valid task — Property 6": [
+      {
+        "executionId": "d785f28c-7698-49b2-8b9e-8d0cc179ed74",
+        "chatSessionId": "sess_51b8d2b7-7ac4-4074-8023-58b7c7f5bcc4",
+        "timestamp": 1796309056869
+      },
+      {
+        "executionId": "d785f28c-7698-49b2-8b9e-8d0cc179ed74",
+        "chatSessionId": "sess_51b8d2b7-7ac4-4074-8023-58b7c7f5bcc4",
+        "timestamp": 1796309606329
+      },
+      {
+        "executionId": "d785f28c-7698-49b2-8b9e-8d0cc179ed74",
+        "chatSessionId": "sess_51b8d2b7-7ac4-4074-8023-58b7c7f5bcc4",
+        "timestamp": 1796310350366
+      }
+    ],
+    "6.2 Write property test for whitespace task rejection — Property 7": [
+      {
+        "executionId": "d785f28c-7698-49b2-8b9e-8d0cc179ed74",
+        "chatSessionId": "sess_51b8d2b7-7ac4-4074-8023-58b7c7f5bcc4",
+        "timestamp": 1796309056920
+      },
+      {
+        "executionId": "d785f28c-7698-49b2-8b9e-8d0cc179ed74",
+        "chatSessionId": "sess_51b8d2b7-7ac4-4074-8023-58b7c7f5bcc4",
+        "timestamp": 1796309609703
+      },
+      {
+        "executionId": "d785f28c-7698-49b2-8b9e-8d0cc179ed74",
+        "chatSessionId": "sess_51b8d2b7-7ac4-4074-8023-58b7c7f5bcc4",
+        "timestamp": 1796310354369
+      }
+    ],
+    "6.3 Write property test for task persistence round-trip — Property 8": [
+      {
+        "executionId": "d785f28c-7698-49b2-8b9e-8d0cc179ed74",
+        "chatSessionId": "sess_51b8d2b7-7ac4-4074-8023-58b7c7f5bcc4",
+        "timestamp": 1796309056961
+      },
+      {
+        "executionId": "d785f28c-7698-49b2-8b9e-8d0cc179ed74",
+        "chatSessionId": "sess_51b8d2b7-7ac4-4074-8023-58b7c7f5bcc4",
+        "timestamp": 1796309614070
+      },
+      {
+        "executionId": "d785f28c-7698-49b2-8b9e-8d0cc179ed74",
+        "chatSessionId": "sess_51b8d2b7-7ac4-4074-8023-58b7c7f5bcc4",
+        "timestamp": 1796310358375
+      }
+    ],
+    "6.4 Write property test for toggle completion — Property 9": [
+      {
+        "executionId": "d785f28c-7698-49b2-8b9e-8d0cc179ed74",
+        "chatSessionId": "sess_51b8d2b7-7ac4-4074-8023-58b7c7f5bcc4",
+        "timestamp": 1796309056999
+      },
+      {
+        "executionId": "d785f28c-7698-49b2-8b9e-8d0cc179ed74",
+        "chatSessionId": "sess_51b8d2b7-7ac4-4074-8023-58b7c7f5bcc4",
+        "timestamp": 1796310362679
+      },
+      {
+        "executionId": "d785f28c-7698-49b2-8b9e-8d0cc179ed74",
+        "chatSessionId": "sess_51b8d2b7-7ac4-4074-8023-58b7c7f5bcc4",
+        "timestamp": 1796310883396
+      }
+    ],
+    "6.5 Write property test for task deletion — Property 10": [
+      {
+        "executionId": "d785f28c-7698-49b2-8b9e-8d0cc179ed74",
+        "chatSessionId": "sess_51b8d2b7-7ac4-4074-8023-58b7c7f5bcc4",
+        "timestamp": 1796309057036
+      },
+      {
+        "executionId": "d785f28c-7698-49b2-8b9e-8d0cc179ed74",
+        "chatSessionId": "sess_51b8d2b7-7ac4-4074-8023-58b7c7f5bcc4",
+        "timestamp": 1796310368149
+      },
+      {
+        "executionId": "d785f28c-7698-49b2-8b9e-8d0cc179ed74",
+        "chatSessionId": "sess_51b8d2b7-7ac4-4074-8023-58b7c7f5bcc4",
+        "timestamp": 1796310886804
+      }
+    ],
+    "6.6 Write property test for valid edit commit — Property 11": [
+      {
+        "executionId": "d785f28c-7698-49b2-8b9e-8d0cc179ed74",
+        "chatSessionId": "sess_51b8d2b7-7ac4-4074-8023-58b7c7f5bcc4",
+        "timestamp": 1796309057114
+      },
+      {
+        "executionId": "d785f28c-7698-49b2-8b9e-8d0cc179ed74",
+        "chatSessionId": "sess_51b8d2b7-7ac4-4074-8023-58b7c7f5bcc4",
+        "timestamp": 1796311017388
+      },
+      {
+        "executionId": "d785f28c-7698-49b2-8b9e-8d0cc179ed74",
+        "chatSessionId": "sess_51b8d2b7-7ac4-4074-8023-58b7c7f5bcc4",
+        "timestamp": 1796311448185
+      }
+    ],
+    "6.7 Write property test for whitespace edit preservation — Property 12": [
+      {
+        "executionId": "d785f28c-7698-49b2-8b9e-8d0cc179ed74",
+        "chatSessionId": "sess_51b8d2b7-7ac4-4074-8023-58b7c7f5bcc4",
+        "timestamp": 1796309057155
+      },
+      {
+        "executionId": "d785f28c-7698-49b2-8b9e-8d0cc179ed74",
+        "chatSessionId": "sess_51b8d2b7-7ac4-4074-8023-58b7c7f5bcc4",
+        "timestamp": 1796311021011
+      },
+      {
+        "executionId": "d785f28c-7698-49b2-8b9e-8d0cc179ed74",
+        "chatSessionId": "sess_51b8d2b7-7ac4-4074-8023-58b7c7f5bcc4",
+        "timestamp": 1796311451648
+      }
+    ],
+    "6.8 Write property test for single edit mode — Property 13": [
+      {
+        "executionId": "d785f28c-7698-49b2-8b9e-8d0cc179ed74",
+        "chatSessionId": "sess_51b8d2b7-7ac4-4074-8023-58b7c7f5bcc4",
+        "timestamp": 1796309057192
+      },
+      {
+        "executionId": "d785f28c-7698-49b2-8b9e-8d0cc179ed74",
+        "chatSessionId": "sess_51b8d2b7-7ac4-4074-8023-58b7c7f5bcc4",
+        "timestamp": 1796311455541
+      },
+      {
+        "executionId": "d785f28c-7698-49b2-8b9e-8d0cc179ed74",
+        "chatSessionId": "sess_51b8d2b7-7ac4-4074-8023-58b7c7f5bcc4",
+        "timestamp": 1796311689094
+      }
+    ],
+    "7.1 Write property test for adding a valid link — Property 14": [
+      {
+        "executionId": "d785f28c-7698-49b2-8b9e-8d0cc179ed74",
+        "chatSessionId": "sess_51b8d2b7-7ac4-4074-8023-58b7c7f5bcc4",
+        "timestamp": 1796309057232
+      },
+      {
+        "executionId": "d785f28c-7698-49b2-8b9e-8d0cc179ed74",
+        "chatSessionId": "sess_51b8d2b7-7ac4-4074-8023-58b7c7f5bcc4",
+        "timestamp": 1796310372331
+      },
+      {
+        "executionId": "d785f28c-7698-49b2-8b9e-8d0cc179ed74",
+        "chatSessionId": "sess_51b8d2b7-7ac4-4074-8023-58b7c7f5bcc4",
+        "timestamp": 1796310890289
+      }
+    ],
+    "7.2 Write property test for URL scheme normalisation — Property 15": [
+      {
+        "executionId": "d785f28c-7698-49b2-8b9e-8d0cc179ed74",
+        "chatSessionId": "sess_51b8d2b7-7ac4-4074-8023-58b7c7f5bcc4",
+        "timestamp": 1796309057274
+      },
+      {
+        "executionId": "d785f28c-7698-49b2-8b9e-8d0cc179ed74",
+        "chatSessionId": "sess_51b8d2b7-7ac4-4074-8023-58b7c7f5bcc4",
+        "timestamp": 1796310376467
+      },
+      {
+        "executionId": "d785f28c-7698-49b2-8b9e-8d0cc179ed74",
+        "chatSessionId": "sess_51b8d2b7-7ac4-4074-8023-58b7c7f5bcc4",
+        "timestamp": 1796310893385
+      }
+    ],
+    "7.3 Write property test for link persistence round-trip — Property 16": [
+      {
+        "executionId": "d785f28c-7698-49b2-8b9e-8d0cc179ed74",
+        "chatSessionId": "sess_51b8d2b7-7ac4-4074-8023-58b7c7f5bcc4",
+        "timestamp": 1796309057310
+      },
+      {
+        "executionId": "d785f28c-7698-49b2-8b9e-8d0cc179ed74",
+        "chatSessionId": "sess_51b8d2b7-7ac4-4074-8023-58b7c7f5bcc4",
+        "timestamp": 1796310380582
+      },
+      {
+        "executionId": "d785f28c-7698-49b2-8b9e-8d0cc179ed74",
+        "chatSessionId": "sess_51b8d2b7-7ac4-4074-8023-58b7c7f5bcc4",
+        "timestamp": 1796310896629
+      }
+    ],
+    "7.4 Write property test for link removal — Property 17": [
+      {
+        "executionId": "d785f28c-7698-49b2-8b9e-8d0cc179ed74",
+        "chatSessionId": "sess_51b8d2b7-7ac4-4074-8023-58b7c7f5bcc4",
+        "timestamp": 1796309057347
+      },
+      {
+        "executionId": "d785f28c-7698-49b2-8b9e-8d0cc179ed74",
+        "chatSessionId": "sess_51b8d2b7-7ac4-4074-8023-58b7c7f5bcc4",
+        "timestamp": 1796310900050
+      },
+      {
+        "executionId": "d785f28c-7698-49b2-8b9e-8d0cc179ed74",
+        "chatSessionId": "sess_51b8d2b7-7ac4-4074-8023-58b7c7f5bcc4",
+        "timestamp": 1796310997074
+      }
+    ],
+    "7.5 Write property test for invalid JSON recovery — Property 18": [
+      {
+        "executionId": "d785f28c-7698-49b2-8b9e-8d0cc179ed74",
+        "chatSessionId": "sess_51b8d2b7-7ac4-4074-8023-58b7c7f5bcc4",
+        "timestamp": 1796309057387
+      },
+      {
+        "executionId": "d785f28c-7698-49b2-8b9e-8d0cc179ed74",
+        "chatSessionId": "sess_51b8d2b7-7ac4-4074-8023-58b7c7f5bcc4",
+        "timestamp": 1796310903280
+      },
+      {
+        "executionId": "d785f28c-7698-49b2-8b9e-8d0cc179ed74",
+        "chatSessionId": "sess_51b8d2b7-7ac4-4074-8023-58b7c7f5bcc4",
+        "timestamp": 1796311001112
+      }
+    ],
+    "8. Checkpoint — Run all property-based tests": [
+      {
+        "executionId": "d785f28c-7698-49b2-8b9e-8d0cc179ed74",
+        "chatSessionId": "sess_51b8d2b7-7ac4-4074-8023-58b7c7f5bcc4",
+        "timestamp": 1796309057433
+      },
+      {
+        "executionId": "d785f28c-7698-49b2-8b9e-8d0cc179ed74",
+        "chatSessionId": "sess_51b8d2b7-7ac4-4074-8023-58b7c7f5bcc4",
+        "timestamp": 1796311694324
+      },
+      {
+        "executionId": "d785f28c-7698-49b2-8b9e-8d0cc179ed74",
+        "chatSessionId": "sess_51b8d2b7-7ac4-4074-8023-58b7c7f5bcc4",
+        "timestamp": 1796311801083
+      }
+    ],
+    "9.1 Write unit tests for timer initialisation and button states": [
+      {
+        "executionId": "d785f28c-7698-49b2-8b9e-8d0cc179ed74",
+        "chatSessionId": "sess_51b8d2b7-7ac4-4074-8023-58b7c7f5bcc4",
+        "timestamp": 1796309057496
+      },
+      {
+        "executionId": "d785f28c-7698-49b2-8b9e-8d0cc179ed74",
+        "chatSessionId": "sess_51b8d2b7-7ac4-4074-8023-58b7c7f5bcc4",
+        "timestamp": 1796311805530
+      },
+      {
+        "executionId": "d785f28c-7698-49b2-8b9e-8d0cc179ed74",
+        "chatSessionId": "sess_51b8d2b7-7ac4-4074-8023-58b7c7f5bcc4",
+        "timestamp": 1796311932537
+      }
+    ],
+    "9.2 Write unit tests for to-do list UI behaviour": [
+      {
+        "executionId": "d785f28c-7698-49b2-8b9e-8d0cc179ed74",
+        "chatSessionId": "sess_51b8d2b7-7ac4-4074-8023-58b7c7f5bcc4",
+        "timestamp": 1796309057532
+      },
+      {
+        "executionId": "d785f28c-7698-49b2-8b9e-8d0cc179ed74",
+        "chatSessionId": "sess_51b8d2b7-7ac4-4074-8023-58b7c7f5bcc4",
+        "timestamp": 1796311810097
+      },
+      {
+        "executionId": "d785f28c-7698-49b2-8b9e-8d0cc179ed74",
+        "chatSessionId": "sess_51b8d2b7-7ac4-4074-8023-58b7c7f5bcc4",
+        "timestamp": 1796311936636
+      }
+    ],
+    "9.3 Write unit tests for quick links UI behaviour": [
+      {
+        "executionId": "d785f28c-7698-49b2-8b9e-8d0cc179ed74",
+        "chatSessionId": "sess_51b8d2b7-7ac4-4074-8023-58b7c7f5bcc4",
+        "timestamp": 1796309057569
+      },
+      {
+        "executionId": "d785f28c-7698-49b2-8b9e-8d0cc179ed74",
+        "chatSessionId": "sess_51b8d2b7-7ac4-4074-8023-58b7c7f5bcc4",
+        "timestamp": 1796311817200
+      },
+      {
+        "executionId": "d785f28c-7698-49b2-8b9e-8d0cc179ed74",
+        "chatSessionId": "sess_51b8d2b7-7ac4-4074-8023-58b7c7f5bcc4",
+        "timestamp": 1796311941430
+      }
+    ],
+    "10. Final checkpoint — Ensure all tests pass": [
+      {
+        "executionId": "d785f28c-7698-49b2-8b9e-8d0cc179ed74",
+        "chatSessionId": "sess_51b8d2b7-7ac4-4074-8023-58b7c7f5bcc4",
+        "timestamp": 1796309057607
+      },
+      {
+        "executionId": "d785f28c-7698-49b2-8b9e-8d0cc179ed74",
+        "chatSessionId": "sess_51b8d2b7-7ac4-4074-8023-58b7c7f5bcc4",
+        "timestamp": 1796312249217
+      },
+      {
+        "executionId": "d785f28c-7698-49b2-8b9e-8d0cc179ed74",
+        "chatSessionId": "sess_51b8d2b7-7ac4-4074-8023-58b7c7f5bcc4",
+        "timestamp": 1796312288895
+      }
+    ],
+    "7. Write property-based tests for quick links (Properties 14–18)": [
+      {
+        "executionId": "d785f28c-7698-49b2-8b9e-8d0cc179ed74",
+        "chatSessionId": "sess_51b8d2b7-7ac4-4074-8023-58b7c7f5bcc4",
+        "timestamp": 1796311001151
+      }
+    ],
+    "5. Write property-based tests for greeting and date/time formatting (Properties 1–5)": [
+      {
+        "executionId": "d785f28c-7698-49b2-8b9e-8d0cc179ed74",
+        "chatSessionId": "sess_51b8d2b7-7ac4-4074-8023-58b7c7f5bcc4",
+        "timestamp": 1796311444755
+      }
+    ],
+    "6. Write property-based tests for the to-do list (Properties 6–13)": [
+      {
+        "executionId": "d785f28c-7698-49b2-8b9e-8d0cc179ed74",
+        "chatSessionId": "sess_51b8d2b7-7ac4-4074-8023-58b7c7f5bcc4",
+        "timestamp": 1796311689138
+      }
+    ],
+    "9. Write example-based unit tests in js/tests/unit.test.js": [
+      {
+        "executionId": "d785f28c-7698-49b2-8b9e-8d0cc179ed74",
+        "chatSessionId": "sess_51b8d2b7-7ac4-4074-8023-58b7c7f5bcc4",
+        "timestamp": 1796311941485
+      }
+    ]
+  }
+}

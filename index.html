@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Personal Dashboard</title>
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+
+    <!-- ───────────── GREETING ───────────── -->
+    <header class="greeting-section">
+        <p id="datetime" class="datetime"></p>
+        <h1 id="greeting" class="greeting"></h1>
+    </header>
+
+    <main class="dashboard">
+
+        <!-- ───────────── FOCUS TIMER ───────────── -->
+        <section class="card timer-card">
+            <h2 class="card-title">Focus Timer</h2>
+            <div id="timer-display" class="timer-display">25:00</div>
+            <div class="timer-controls">
+                <button id="timer-start" class="btn btn-primary">Start</button>
+                <button id="timer-stop" class="btn btn-secondary">Stop</button>
+                <button id="timer-reset" class="btn btn-ghost">Reset</button>
+            </div>
+        </section>
+
+        <!-- ───────────── TO-DO LIST ───────────── -->
+        <section class="card todo-card">
+            <h2 class="card-title">To-Do List</h2>
+            <form id="todo-form" class="todo-form">
+                <input id="todo-input" class="text-input" type="text" placeholder="Add a new task…" maxlength="120"
+                    autocomplete="off" />
+                <button type="submit" class="btn btn-primary">Add</button>
+            </form>
+            <ul id="todo-list" class="todo-list"></ul>
+        </section>
+
+        <!-- ───────────── QUICK LINKS ───────────── -->
+        <section class="card links-card">
+            <h2 class="card-title">Quick Links</h2>
+            <form id="link-form" class="link-form">
+                <input id="link-name" class="text-input" type="text" placeholder="Name" maxlength="30"
+                    autocomplete="off" />
+                <input id="link-url" class="text-input" type="url" placeholder="https://…" autocomplete="off" />
+                <button type="submit" class="btn btn-primary">Add</button>
+            </form>
+            <div id="link-list" class="link-list"></div>
+        </section>
+
+    </main>
+
+    <script type="module" src="js/script.js"></script>
+</body>
+
+</html>
